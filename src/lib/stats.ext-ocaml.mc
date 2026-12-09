@@ -144,6 +144,20 @@ let miStatsExtMap =
         libraries = ["mi_stats"],
         cLibraries = []
       }
+    ]),    
+    ("externalMultinomialLogPmf", [
+      { expr = "Mi_stats.mi_multinomial_lpmf",
+        ty = tyarrows_ [otyarray_ tyint_, otyarray_ tyfloat_, tyfloat_],
+        libraries = ["mi_stats"],
+        cLibraries = []
+      }
+    ]),
+    ("externalMultinomialSample", [
+      { expr = "Mi_stats.mi_multinomial_rng_",
+        ty = tyarrows_ [otyarray_ tyfloat_, tyint_, otyarray_ tyint_],
+        libraries = ["mi_stats"],
+        cLibraries = []
+      }
     ]),
     ("externalNegBinomialLogPmf", [
       { expr = "Mi_stats.mi_neg_binomial_lpmf",

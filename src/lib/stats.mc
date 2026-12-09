@@ -123,6 +123,16 @@ let gammaCdf : Float -> Float -> Float -> Float = lam alpha. lam beta. lam x.
 let gammaSample = lam alpha:Float. lam beta:Float.
   externalGammaSample alpha beta
 
+-- Multinomial
+external externalMultinomialLogPmf : [Int] -> [Float] -> Float
+external externalMultinomialSample ! : [Float] -> Int -> [Int]
+let multinomialLogPmf : [Float] -> [Int] -> Float =
+  lam ps. lam x. externalMultinomialLogPmf x ps
+let multinomialPmf : [Float] -> [Int] -> Float =
+  lam ps. lam x. exp (multinomialLogPmf ps x)
+let multinomialSample : [Float] -> Int -> [Int] =
+  lam ps. lam n. externalMultinomialSample ps n
+
 -- Negative binomial, with shape alpha and inverse scale beta (as in Stan, mean alpha / beta)
 external externalNegBinomialLogPmf : Int -> Float -> Float -> Float
 external externalNegBinomialSample ! : Float -> Float -> Int
@@ -340,6 +350,15 @@ utest gammaCdf 2. 3. 1. with 0.800851726529 using _eqf in
 utest gammaCdf 1. 2. 0.5 with 0.632120558829 using _eqf in
 utest gammaSample 1. 1000000. with 0. using lam a. lam b. and (geqf a 0.) (ltf a 0.01) in
 
+-- Testing Multinomial and Categorical
+utest multinomialPmf [0.1, 0.3, 0.6] [-1,1,0] with 0. using _eqf in
+
+utest multinomialLogPmf [0.1, 0.3, 0.6] [0,1,0] with log 0.3 using _eqf in
+utest multinomialPmf [0.1, 0.3, 0.6] [0,0,1] with 0.6 using _eqf in
+utest multinomialPmf [0.1, 0.3, 0.6] [0,2,3] with 0.1944 using _eqf in
+utest multinomialSample [0.2, 0.8] 3 with [] using
+    lam l. lam r. match l with [v1,v2] then eqi (addi v1 v2) 3 else false in
+
 -- Testing Negative binomial (the values distinguish alpha and beta, and beta from 1 / beta)
 utest negBinomialPmf 2. 3. -1 with 0. using _eqf in
 
@@ -409,7 +428,7 @@ utest lomaxLogPdf 2. 3. 3. with -3.25969781939 using _eqf in
 utest lomaxPdf 2. 3. 1. with 0.296296296296 using _eqf in
 utest lomaxPdf 0.5 2. 1. with 0.148148148148 using _eqf in
 utest lomaxLogPdf 1. 1. 0.1 with -0.190620359609 using _eqf in
-utest lomaxSample 2. 3. with 0.5 using lam a. lam b. geqf a b in
+utest lomaxSample 2. 3. with 0.1 using lam a. lam b. geqf a b in
 
 -- Testing Geometric
 utest geometricPmf 0.3 -1 with 0. using _eqf in

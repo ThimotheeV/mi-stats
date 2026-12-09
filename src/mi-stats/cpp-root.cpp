@@ -8,6 +8,7 @@
 #include "./cpp/mi_discrete_range.hpp"
 #include "./cpp/mi_exponential.hpp"
 #include "./cpp/mi_gamma.hpp"
+#include "./cpp/mi_multinomial.hpp"
 #include "./cpp/mi_neg_binomial.hpp"
 #include "./cpp/mi_normal.hpp"
 #include "./cpp/mi_pareto_type_2.hpp"

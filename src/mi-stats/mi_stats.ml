@@ -58,6 +58,12 @@ external mi_gamma_rng : (float [@unboxed]) -> (float [@unboxed]) -> mi_rng -> (f
   = "mi_gamma_rng_wrapped" "mi_gamma_rng_unwrapped" [@@noalloc]
 let mi_gamma_rng_ : float -> float -> float = fun a b -> mi_gamma_rng a b !global_rng
 
+external mi_multinomial_lpmf : int array -> float array -> (float [@unboxed])
+  = "mi_multinomial_lpmf_wrapped" "mi_multinomial_lpmf_unwrapped" [@@noalloc]
+external mi_multinomial_rng : float array -> (int [@untagged]) -> mi_rng -> int array
+  = "mi_multinomial_rng_wrapped" "mi_multinomial_rng_unwrapped"
+let mi_multinomial_rng_ : float array -> int -> int array = fun theta n -> mi_multinomial_rng theta n !global_rng
+
 external mi_neg_binomial_lpmf : (int [@untagged]) -> (float [@unboxed]) -> (float [@unboxed]) -> (float [@unboxed])
   = "mi_neg_binomial_lpmf_wrapped" "mi_neg_binomial_lpmf_unwrapped" [@@noalloc]
 external mi_neg_binomial_rng : (float [@unboxed]) -> (float [@unboxed]) -> mi_rng -> int
